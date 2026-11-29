@@ -15,7 +15,7 @@ pub async fn handler() -> Html<String> {
   <span class="label">About</span>
   <h1>Tentang Situs Ini</h1>
 
-  <div class="about-card glass">
+    <div class="about-card glass">
     <h3>Siapa saya</h3>
     <p>Halo, saya <strong>Abdullah Jiddan AK</strong>, Mahasiswa Universitas Pamulang Prodi Sistem Informasi
        yang sedang belajar dan terus berkembang.</p>
@@ -28,7 +28,7 @@ pub async fn handler() -> Html<String> {
 
   <div class="about-card glass">
     <h3>Dibangun dengan</h3>
-    <p>Situs statis yang dihasilkan oleh program Rust. Tanpa framework frontend, tanpa bundler.</p>
+    <p>Situs catatan yang dihasilkan oleh program Rust. Tanpa framework frontend, tanpa bundler.</p>
     <div class="stack">
       <span class="label">Rust</span><span class="label">Axum</span><span class="label">Tokio</span>
       <span class="label">CSS murni</span><span class="label">JavaScript vanilla</span>
