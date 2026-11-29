@@ -31,6 +31,14 @@ textarea { min-height: 420px; font-family: ui-monospace, SFMono-Regular, Menlo, 
 .tag-chip { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); font-size: 12px; margin: 0 6px 6px 0; cursor: default; }
 .tag-remove { margin-left: 6px; cursor: pointer; color: var(--text-muted); }
 .tag-remove:hover { color: var(--danger); }
+.modal { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.55); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 24px; }
+.modal-content { background: var(--bg-layer); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); width: 100%; max-width: 860px; max-height: 85vh; overflow: auto; padding: 24px; box-shadow: var(--shadow-md); }
+.modal-content h3 { margin-top: 0; font-size: 1.35rem; }
+.modal-close { position: absolute; top: 12px; right: 14px; font-size: 24px; line-height: 1; background: none; border: none; color: var(--text-muted); cursor: pointer; }
+.modal-close:hover { color: var(--text-primary); }
+#modalMd { width: 100%; min-height: 300px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 12px 14px; resize: vertical; }
+.modal-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+@media (max-width: 640px) { .modal-content { margin: 16px; padding: 16px; } }
 "##;
 
 const WRITE_JS: &str = r##"
@@ -190,8 +198,9 @@ const WRITE_JS: &str = r##"
     saveDraft();
     showAlert('Draft disimpan di browser (localStorage).', 'ok');
   };
-  els.btnDownload.onclick = function () {
-    var meta = [
+
+  function buildMarkdown() {
+    return [
       '---',
       'title: ' + esc(state.title),
       'date: ' + state.date,
@@ -202,7 +211,11 @@ const WRITE_JS: &str = r##"
       '',
       state.body
     ].join('\n');
-    var blob = new Blob([meta], { type: 'text/markdown' });
+  }
+
+  els.btnDownload.onclick = function () {
+    var md = buildMarkdown();
+    var blob = new Blob([md], { type: 'text/markdown' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
@@ -211,8 +224,55 @@ const WRITE_JS: &str = r##"
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showAlert('File .md di-unduh. Commit lalu redeploy untuk mempublish.', 'ok');
+    showAlert('File .md di-unduh. Commit ke content/ lalu redeploy untuk mempublish.', 'ok');
   };
+
+  var modal = document.createElement('div');
+  modal.className = 'modal';
+  modal.innerHTML =
+    '<div class="modal-content">' +
+    '<button class="modal-close" id="modalClose">&times;</button>' +
+    '<h3>Kirim ke GitHub</h3>' +
+    '<p>Salin isi <code>.md</code> di bawah, buka repo GitHub kamu → folder <code>content/</code> → <b>Add file → Create new file</b> → nama file <code><i>slug</i>.md</code> → tempel isi → <b>Commit changes</b> → push. GitHub Actions akan merebuild otomatis dan tulisan akan muncul di web.</p>' +
+    '<textarea id="modalMd" spellcheck="false" readonly></textarea>' +
+    '<div class="modal-actions">' +
+    '<button class="btn-ghost" id="modalCopy">Salin isi</button>' +
+    '<button class="btn-ghost" id="modalClose2">Tutup</button>' +
+    '</div>' +
+    '</div>';
+  document.body.appendChild(modal);
+
+  var modalMd = $('#modalMd');
+  var modalClose = $('#modalClose');
+  var modalClose2 = $('#modalClose2');
+  var modalCopy = $('#modalCopy');
+
+  function openModal() {
+    modalMd.value = buildMarkdown();
+    modal.style.display = 'block';
+  }
+  function closeModal() { modal.style.display = 'none'; }
+
+  els.btnDownload = els.btnDownload; // pasti ada
+  var btnPublish = document.createElement('button');
+  btnPublish.className = 'btn-primary';
+  btnPublish.id = 'btnPublish';
+  btnPublish.textContent = '⬆️ Kirim ke GitHub';
+  btnPublish.onclick = openModal;
+  els.btnDownload.parentNode.insertBefore(btnPublish, els.btnDownload.nextSibling);
+
+  modalCopy.onclick = function () {
+    modalMd.focus();
+    modalMd.select();
+    try {
+      document.execCommand('copy');
+      showAlert('Isi .md disalin. Tempel ke file baru di content/ di GitHub.', 'ok');
+    } catch (e) { showAlert('Gagal menyalin. Salin manual dari kotak di atas.', 'err'); }
+  };
+  modalClose.onclick = closeModal;
+  modalClose2.onclick = closeModal;
+  window.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
   els.btnClear.onclick = function () {
     if (!confirm('Hapus semua isian draft?')) return;
     state = { title: '', date: new Date().toISOString().slice(0, 10), tags: [], body: '', images: {} };
