@@ -215,6 +215,7 @@ const SHELL: &str = r##"<!DOCTYPE html>
     <li><a href="__BASE__blog/" class="__NAV_BLOG__">Catatan</a></li>
     <li><a href="__BASE__about/" class="__NAV_ABOUT__">About</a></li>
     <li><a href="__BASE__mylearn/" class="__NAV_MYLEARN__">MyLearn</a></li>
+    <li><a href="__BASE__tulis/" class="__NAV_WRITE__">Tulis</a></li>
   </ul>
   <button class="btn-theme" onclick="toggleTheme()" aria-label="Ganti tema">
     <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
@@ -235,7 +236,7 @@ __BODY__
 /// Nama yang tampil di footer — ganti dengan namamu.
 pub const AUTHOR: &str = "Abdullah Jiddan AK";
 
-/// `active`: "home" | "blog" | "mylearn" | "about"
+/// `active`: "home" | "blog" | "mylearn" | "about" | "write"
 pub fn layout(title: &str, active: &str, body: &str) -> String {
     let cls = |name: &str| if active == name { "active" } else { "" };
     SHELL
@@ -246,6 +247,7 @@ pub fn layout(title: &str, active: &str, body: &str) -> String {
         .replace("__NAV_BLOG__", cls("blog"))
         .replace("__NAV_ABOUT__", cls("about"))
         .replace("__NAV_MYLEARN__", cls("mylearn"))
+        .replace("__NAV_WRITE__", cls("write"))
         .replace("__AUTHOR__", AUTHOR)
         .replace("__YEAR__", &current_year().to_string())
         .replace("__BASE__", &base_path())

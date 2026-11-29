@@ -60,7 +60,9 @@ pub fn load(include_drafts: bool) -> Vec<Post> {
             continue;
         }
         let slug = path.file_stem().unwrap().to_string_lossy().to_string();
-        let Ok(src) = fs::read_to_string(&path) else { continue };
+        let Ok(src) = fs::read_to_string(&path) else {
+            continue;
+        };
         let post = parse_post(&slug, &src, &base);
         if post.draft && !include_drafts {
             continue;
@@ -73,7 +75,11 @@ pub fn load(include_drafts: bool) -> Vec<Post> {
 
 /// Dev server: draf ikut tampil. Build produksi mengatur INCLUDE_DRAFTS=0.
 pub fn load_default() -> Vec<Post> {
-    load(std::env::var("INCLUDE_DRAFTS").map(|v| v != "0").unwrap_or(true))
+    load(
+        std::env::var("INCLUDE_DRAFTS")
+            .map(|v| v != "0")
+            .unwrap_or(true),
+    )
 }
 
 pub fn parse_post(slug: &str, src: &str, base: &str) -> Post {
@@ -81,7 +87,10 @@ pub fn parse_post(slug: &str, src: &str, base: &str) -> Post {
     let (meta, body) = split_front_matter(&src);
     let (html, toc, plain) = render_markdown(body, base);
 
-    let title = meta.get("title").cloned().unwrap_or_else(|| slug.replace('-', " "));
+    let title = meta
+        .get("title")
+        .cloned()
+        .unwrap_or_else(|| slug.replace('-', " "));
     let tags = meta
         .get("tags")
         .map(|t| {
@@ -94,14 +103,21 @@ pub fn parse_post(slug: &str, src: &str, base: &str) -> Post {
         .unwrap_or_default();
     let summary = meta.get("summary").cloned().unwrap_or_else(|| {
         let s: String = plain.chars().take(160).collect();
-        if plain.chars().count() > 160 { format!("{}…", s.trim_end()) } else { s }
+        if plain.chars().count() > 160 {
+            format!("{}…", s.trim_end())
+        } else {
+            s
+        }
     });
     let words = plain.split_whitespace().count();
 
     Post {
         slug: slug.to_string(),
         title,
-        date: meta.get("date").cloned().unwrap_or_else(|| "1970-01-01".into()),
+        date: meta
+            .get("date")
+            .cloned()
+            .unwrap_or_else(|| "1970-01-01".into()),
         tags,
         summary,
         draft: meta.get("draft").map(|v| v == "true").unwrap_or(false),
@@ -189,17 +205,30 @@ pub fn render_markdown(md: &str, base: &str) -> (String, Vec<TocItem>, String) {
                     base_id = "bagian".into();
                 }
                 let count = used.entry(base_id.clone()).or_insert(0);
-                let id = if *count == 0 { base_id.clone() } else { format!("{}-{}", base_id, count) };
+                let id = if *count == 0 {
+                    base_id.clone()
+                } else {
+                    format!("{}-{}", base_id, count)
+                };
                 *count += 1;
                 if n == 2 || n == 3 {
-                    toc.push(TocItem { level: n, id: id.clone(), text: text.clone() });
+                    toc.push(TocItem {
+                        level: n,
+                        id: id.clone(),
+                        text: text.clone(),
+                    });
                 }
                 events.push(Event::Html(CowStr::from(format!(
                     "<h{n} id=\"{id}\">{inner_html}<a class=\"anchor\" href=\"#{id}\" aria-label=\"Tautan ke bagian ini\">#</a></h{n}>\n"
                 ))));
                 plain.push(' ');
             }
-            Event::Start(Tag::Link { link_type, dest_url, title, id }) => {
+            Event::Start(Tag::Link {
+                link_type,
+                dest_url,
+                title,
+                id,
+            }) => {
                 events.push(Event::Start(Tag::Link {
                     link_type,
                     dest_url: fix(dest_url),
@@ -207,7 +236,12 @@ pub fn render_markdown(md: &str, base: &str) -> (String, Vec<TocItem>, String) {
                     id: CowStr::from(id.to_string()),
                 }));
             }
-            Event::Start(Tag::Image { link_type, dest_url, title, id }) => {
+            Event::Start(Tag::Image {
+                link_type,
+                dest_url,
+                title,
+                id,
+            }) => {
                 events.push(Event::Start(Tag::Image {
                     link_type,
                     dest_url: fix(dest_url),
@@ -227,11 +261,18 @@ pub fn render_markdown(md: &str, base: &str) -> (String, Vec<TocItem>, String) {
 
     let mut out = String::new();
     html::push_html(&mut out, events.into_iter());
-    (out, toc, plain.split_whitespace().collect::<Vec<_>>().join(" "))
+    (
+        out,
+        toc,
+        plain.split_whitespace().collect::<Vec<_>>().join(" "),
+    )
 }
 
 pub fn esc(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
 }
 
 /// (tahun, bulan, hari) dari jumlah hari sejak 1970-01-01.
@@ -248,15 +289,28 @@ pub fn civil_from_days(days: i64) -> (i64, i64, i64) {
 }
 
 pub fn today() -> (i64, i64, i64) {
-    let secs = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs() as i64;
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_secs() as i64;
     civil_from_days((secs + UTC_OFFSET_HOURS * 3600).div_euclid(86_400))
 }
 
 /// "2026-11-27" → "27 November 2026"
 pub fn format_date(d: &str) -> String {
     const BULAN: [&str; 12] = [
-        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-        "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+        "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember",
     ];
     let p: Vec<&str> = d.split('-').collect();
     if p.len() == 3 {

@@ -13,7 +13,11 @@ pub fn post_card(p: &Post) -> String {
         .map(|t| format!(r##"<span class="label">{}</span>"##, esc(t)))
         .collect::<Vec<_>>()
         .join(" ");
-    let draft = if p.draft { r##"<span class="label draft">Draf</span> "## } else { "" };
+    let draft = if p.draft {
+        r##"<span class="label draft">Draf</span> "##
+    } else {
+        ""
+    };
     format!(
         r##"<a class="topic-card glass post-card" href="{base}blog/{slug}/" data-tags="{dtags}" data-text="{dtext}">
   <div class="post-tags">{draft}{tags}</div>
@@ -61,7 +65,13 @@ pub fn archive_html(posts: &[Post]) -> String {
     tags.dedup_by_key(|t| t.to_lowercase());
     let chips: String = tags
         .iter()
-        .map(|t| format!(r##"<button class="chip" data-tag="{}">{}</button>"##, esc(&t.to_lowercase()), esc(t)))
+        .map(|t| {
+            format!(
+                r##"<button class="chip" data-tag="{}">{}</button>"##,
+                esc(&t.to_lowercase()),
+                esc(t)
+            )
+        })
         .collect();
     let cards: String = posts.iter().map(post_card).collect::<Vec<_>>().join("\n");
     let body = format!(
@@ -163,10 +173,21 @@ pub fn post_html(posts: &[Post], slug: &str) -> Option<String> {
     let tags: String = p
         .tags
         .iter()
-        .map(|t| format!(r##"<a class="label" href="{base}blog/#{}">{}</a>"##, esc(&t.to_lowercase()), esc(t), base = base))
+        .map(|t| {
+            format!(
+                r##"<a class="label" href="{base}blog/#{}">{}</a>"##,
+                esc(&t.to_lowercase()),
+                esc(t),
+                base = base
+            )
+        })
         .collect::<Vec<_>>()
         .join(" ");
-    let draft = if p.draft { r##"<span class="label draft">Draf</span> "## } else { "" };
+    let draft = if p.draft {
+        r##"<span class="label draft">Draf</span> "##
+    } else {
+        ""
+    };
 
     let toc = if p.toc.is_empty() {
         String::new()
@@ -174,9 +195,19 @@ pub fn post_html(posts: &[Post], slug: &str) -> Option<String> {
         let links: String = p
             .toc
             .iter()
-            .map(|t| format!(r##"<a class="l{}" href="#{}">{}</a>"##, t.level, t.id, esc(&t.text)))
+            .map(|t| {
+                format!(
+                    r##"<a class="l{}" href="#{}">{}</a>"##,
+                    t.level,
+                    t.id,
+                    esc(&t.text)
+                )
+            })
             .collect();
-        format!(r##"<aside><nav class="toc glass" aria-label="Daftar isi"><div class="toc-title">Daftar isi</div>{}</nav></aside>"##, links)
+        format!(
+            r##"<aside><nav class="toc glass" aria-label="Daftar isi"><div class="toc-title">Daftar isi</div>{}</nav></aside>"##,
+            links
+        )
     };
 
     // posts terurut terbaru → lama; "berikutnya" (lebih baru) = i-1, "sebelumnya" = i+1
@@ -186,7 +217,11 @@ pub fn post_html(posts: &[Post], slug: &str) -> Option<String> {
         match p {
             Some(p) => format!(
                 r##"<a class="glass {cls}" href="{base}blog/{slug}/"><small>{label}</small><strong>{title}</strong></a>"##,
-                cls = cls, base = base, slug = p.slug, label = label, title = esc(&p.title)
+                cls = cls,
+                base = base,
+                slug = p.slug,
+                label = label,
+                title = esc(&p.title)
             ),
             None => "<span></span>".to_string(),
         }
