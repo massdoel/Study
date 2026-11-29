@@ -233,7 +233,7 @@ __BODY__
 </html>"##;
 
 /// Nama yang tampil di footer — ganti dengan namamu.
-pub const AUTHOR: &str = "Nama Kamu";
+pub const AUTHOR: &str = "Abdullah Jiddan AK";
 
 /// `active`: "home" | "blog" | "mylearn" | "about"
 pub fn layout(title: &str, active: &str, body: &str) -> String {
