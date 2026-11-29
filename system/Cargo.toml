@@ -1,0 +1,23 @@
+[package]
+name = "learning-notes"
+version = "0.1.0"
+edition = "2021"
+default-run = "learning-notes"
+
+[[bin]]
+name = "learning-notes"
+path = "src/main.rs"
+
+[[bin]]
+name = "build-static"
+path = "src/build_static.rs"
+
+[[bin]]
+name = "new-post"
+path = "src/new_post.rs"
+
+[dependencies]
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.5", features = ["cors", "fs"] }
+pulldown-cmark = { version = "0.12", default-features = false, features = ["html"] }
