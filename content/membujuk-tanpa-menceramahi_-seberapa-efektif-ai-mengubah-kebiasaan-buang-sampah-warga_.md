@@ -1,8 +1,8 @@
 ---
-title: Membujuk Tanpa Menceramahi: Seberapa Efektif AI Mengubah Kebiasaan Buang Sampah Warga?
+title: "Membujuk Tanpa Menceramahi: Seberapa Efektif AI Mengubah Kebiasaan Buang Sampah Warga?"
 date: 2026-11-29
 tags: []
-summary: *Eksperimen tiga prompt ChatGPT untuk menulis pesan ajakan di grup WhatsApp RT.*
+summary: "*Eksperimen tiga prompt ChatGPT untuk menulis pesan ajakan di grup WhatsApp RT.*"
 draft: true
 ---
 
