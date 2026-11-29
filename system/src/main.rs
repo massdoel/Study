@@ -15,7 +15,11 @@ async fn blog_archive() -> Html<String> {
 async fn blog_post(Path(slug): Path<String>) -> Response {
     match pages::blog::post_html(&content::load_default(), &slug) {
         Some(html) => Html(html).into_response(),
-        None => (StatusCode::NOT_FOUND, Html("<h1>404 — Catatan tidak ditemukan</h1>")).into_response(),
+        None => (
+            StatusCode::NOT_FOUND,
+            Html("<h1>404 — Catatan tidak ditemukan</h1>"),
+        )
+            .into_response(),
     }
 }
 
@@ -37,7 +41,12 @@ async fn main() {
         .route("/blog/", get(blog_archive))
         .route("/blog/:slug", get(blog_post))
         .route("/blog/:slug/", get(blog_post))
-        .nest_service("/assets", ServeDir::new(content::content_dir().join("assets")))
+        .route("/tulis", get(pages::write::handler))
+        .route("/tulis/", get(pages::write::handler))
+        .nest_service(
+            "/assets",
+            ServeDir::new(content::content_dir().join("assets")),
+        )
         .layer(CorsLayer::permissive());
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();

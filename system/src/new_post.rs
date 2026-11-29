@@ -21,5 +21,8 @@ fn main() {
         "---\ntitle: {title}\ndate: {y:04}-{m:02}-{d:02}\ntags: catatan\nsummary: Tulis ringkasan satu kalimat di sini.\ndraft: true\n---\n\n## Pendahuluan\n\nMulai menulis di sini.\n"
     );
     fs::write(&path, text).expect("gagal menulis file");
-    println!("Dibuat: {}  (draft: true — ubah jadi false saat siap terbit)", path.display());
+    println!(
+        "Dibuat: {}  (draft: true — ubah jadi false saat siap terbit)",
+        path.display()
+    );
 }
