@@ -17,8 +17,13 @@ pub async fn handler() -> Html<String> {
 
   <div class="about-card glass">
     <h3>Siapa saya</h3>
-    <p>Ganti teks ini dengan perkenalan singkat tentang dirimu: latar belakang, apa yang sedang dipelajari,
-       dan tujuan dari catatan ini.</p>
+    <p>Halo, saya <strong>Abdullah Jiddan AK</strong>, Mahasiswa Universitas Pamulang Prodi Sistem Informasi
+       yang sedang belajar dan terus berkembang.</p>
+    <p>Saya menulis di sini karena menjelaskan sesuatu dengan kata-kata sendiri adalah cara terbaik
+       untuk tahu apakah saya benar-benar paham. Isinya catatan, kode, dan beberapa simulasi interaktif.</p>
+    <p>Tulisan di sini masih terus berkembang dan bisa saja ada yang keliru. Kalau kamu menemukan
+       kesalahan atau punya saran, saya senang mendengarnya di
+       <a href="mailto:jiddanmahasiswa@gmail.com">jiddanmahasiswa@gmail.com</a>.</p>
   </div>
 
   <div class="about-card glass">
