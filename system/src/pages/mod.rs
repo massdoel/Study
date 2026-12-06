@@ -1,6 +1,7 @@
 pub mod about;
-pub mod blog;
+pub mod admin;
 pub mod bubble_sorting;
+pub mod blog;
 pub mod home;
 pub mod insert_sorting;
 pub mod layout;
