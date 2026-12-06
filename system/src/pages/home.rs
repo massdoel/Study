@@ -1,11 +1,16 @@
 use super::{blog::post_card, layout::layout, mylearn::topic_cards};
-use crate::content;
 use crate::base_path;
+use crate::content;
 use axum::response::Html;
 
 pub async fn handler() -> Html<String> {
     let posts = content::load_default();
-    let latest: String = posts.iter().take(3).map(post_card).collect::<Vec<_>>().join("\n");
+    let latest: String = posts
+        .iter()
+        .take(3)
+        .map(post_card)
+        .collect::<Vec<_>>()
+        .join("\n");
     let latest_section = if latest.is_empty() {
         String::new()
     } else {

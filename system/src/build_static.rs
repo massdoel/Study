@@ -1,5 +1,7 @@
 use learning_notes::content;
-use learning_notes::pages::{about, admin, blog, bubble_sorting, home, insert_sorting, mylearn};
+use learning_notes::pages::{
+    about, admin, blog, bubble_sorting, home, insert_sorting, mylearn, write,
+};
 use std::fs;
 use std::path::Path;
 
@@ -36,6 +38,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         ("admin/index.html".into(), admin::handler().await.0),
         ("Insert-Sorting/index.html".into(), insert_sorting::handler().await.0),
         ("Bubble-Sorting/index.html".into(), bubble_sorting::handler().await.0),
+        ("tulis/index.html".into(), write::handler().await.0),
     ];
 
     // Catatan (Markdown → HTML)

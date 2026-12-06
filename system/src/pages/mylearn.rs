@@ -41,7 +41,12 @@ pub fn topic_cards(limit: Option<usize>) -> String {
   <p>{desc}</p>
   <div class="topic-meta">{tag}</div>
 </a>"##,
-                base = base, path = t.path, cat = t.category, title = t.title, desc = t.desc, tag = t.tag
+                base = base,
+                path = t.path,
+                cat = t.category,
+                title = t.title,
+                desc = t.desc,
+                tag = t.tag
             )
         })
         .collect::<Vec<_>>()

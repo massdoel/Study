@@ -27,7 +27,7 @@ jobs:
         working-directory: ./system
         env:
           # Ganti "Learning" dengan NAMA REPO kamu
-          BASE_PATH: massdoel/Study
+          BASE_PATH: https://massdoel.github.io/Study/
         run: cargo run --bin build-static --release
       - uses: actions/upload-pages-artifact@v3
         with:
