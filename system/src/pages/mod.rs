@@ -6,3 +6,4 @@ pub mod mylearn;
 pub mod insert_sorting;
 pub mod bubble_sorting;
 pub mod blog;
+pub mod admin;

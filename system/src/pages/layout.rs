@@ -189,6 +189,7 @@ const SHELL: &str = r##"<!DOCTYPE html>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>__TITLE__ — Learning Notes</title>
+__HEAD_EXTRA__
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -233,14 +234,15 @@ __BODY__
 </html>"##;
 
 /// Nama yang tampil di footer — ganti dengan namamu.
-pub const AUTHOR: &str = "Abdullah Jiddan AK";
+pub const AUTHOR: &str = "Nama Kamu";
 
-/// `active`: "home" | "blog" | "mylearn" | "about"
+/// `active`: "home" | "blog" | "mylearn" | "about" | "admin"
 pub fn layout(title: &str, active: &str, body: &str) -> String {
     let cls = |name: &str| if active == name { "active" } else { "" };
     SHELL
         .replace("__CSS__", CSS)
         .replace("__SCRIPT__", SCRIPT)
+        .replace("__HEAD_EXTRA__", if active == "admin" { r#"<meta name="robots" content="noindex,nofollow"/>"# } else { "" })
         .replace("__TITLE__", title)
         .replace("__NAV_HOME__", cls("home"))
         .replace("__NAV_BLOG__", cls("blog"))

@@ -1,5 +1,5 @@
 use learning_notes::content;
-use learning_notes::pages::{about, blog, bubble_sorting, home, insert_sorting, mylearn};
+use learning_notes::pages::{about, admin, blog, bubble_sorting, home, insert_sorting, mylearn};
 use std::fs;
 use std::path::Path;
 
@@ -33,6 +33,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         ("index.html".into(), home::handler().await.0),
         ("about/index.html".into(), about::handler().await.0),
         ("mylearn/index.html".into(), mylearn::handler().await.0),
+        ("admin/index.html".into(), admin::handler().await.0),
         ("Insert-Sorting/index.html".into(), insert_sorting::handler().await.0),
         ("Bubble-Sorting/index.html".into(), bubble_sorting::handler().await.0),
     ];

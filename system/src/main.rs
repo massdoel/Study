@@ -33,6 +33,8 @@ async fn main() {
         .route("/Insert-Sorting/", get(pages::insert_sorting::handler))
         .route("/Bubble-Sorting", get(pages::bubble_sorting::handler))
         .route("/Bubble-Sorting/", get(pages::bubble_sorting::handler))
+        .route("/admin", get(pages::admin::handler))
+        .route("/admin/", get(pages::admin::handler))
         .route("/blog", get(blog_archive))
         .route("/blog/", get(blog_archive))
         .route("/blog/:slug", get(blog_post))
